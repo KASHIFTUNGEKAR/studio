@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from 'react';
@@ -7,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Building2, LayoutDashboard } from "lucide-react";
+import { Building2 } from "lucide-react";
 
 interface AuthPageProps {
   onLogin: (email: string, role: 'admin' | 'employee') => void;
@@ -31,7 +30,7 @@ export function AuthPage({ onLogin }: AuthPageProps) {
           <Building2 className="w-8 h-8 text-white" />
         </div>
         <div>
-          <h1 className="text-3xl font-headline font-bold tracking-tight text-foreground">EstateFlow <span className="text-primary">CRM</span></h1>
+          <h1 className="text-3xl font-headline font-bold tracking-tight text-foreground">LeadTracker <span className="text-primary">CRM</span></h1>
           <p className="text-xs text-muted-foreground uppercase tracking-[0.2em] font-medium">Enterprise Management</p>
         </div>
       </div>
@@ -55,7 +54,7 @@ export function AuthPage({ onLogin }: AuthPageProps) {
                   <Input 
                     id="e-email" 
                     type="email" 
-                    placeholder="name@estateflow.com" 
+                    placeholder="name@leadtracker.com" 
                     required 
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
@@ -82,7 +81,7 @@ export function AuthPage({ onLogin }: AuthPageProps) {
                   <Input 
                     id="a-email" 
                     type="email" 
-                    placeholder="admin@estateflow.com" 
+                    placeholder="admin@leadtracker.com" 
                     required 
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
@@ -106,7 +105,7 @@ export function AuthPage({ onLogin }: AuthPageProps) {
       </Card>
       
       <p className="mt-8 text-sm text-muted-foreground font-medium">
-        EstateFlow CRM v2.5.0 • &copy; 2026
+        LeadTracker CRM v2.5.0 • &copy; 2026
       </p>
     </div>
   );

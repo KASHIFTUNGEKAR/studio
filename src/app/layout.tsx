@@ -1,10 +1,9 @@
-
 import type {Metadata} from 'next';
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster"
 
 export const metadata: Metadata = {
-  title: 'EstateFlow CRM | Real Estate Management',
+  title: 'LeadTracker CRM | Real Estate Management',
   description: 'Sophisticated Real Estate Lead and Visit Management System',
 };
 
