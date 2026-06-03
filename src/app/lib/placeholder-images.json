@@ -1,0 +1,17 @@
+
+{
+  "placeholderImages": [
+    {
+      "id": "hero-real-estate",
+      "description": "Modern real estate development with luxury apartments",
+      "imageUrl": "https://picsum.photos/seed/realestate1/1200/800",
+      "imageHint": "modern architecture"
+    },
+    {
+      "id": "avatar-employee",
+      "description": "Professional employee avatar",
+      "imageUrl": "https://picsum.photos/seed/employee1/100/100",
+      "imageHint": "business person"
+    }
+  ]
+}
