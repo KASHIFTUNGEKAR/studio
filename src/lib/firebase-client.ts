@@ -49,12 +49,24 @@ export function useAuth() {
     localStorage.setItem('estateflow_user', JSON.stringify(newUser));
   };
 
+  const register = (data: { name: string; email: string; phone: string; role: 'employee' }) => {
+    const newUser: UserProfile = {
+      uid: Math.random().toString(36).substr(2, 9),
+      name: data.name,
+      email: data.email,
+      role: data.role,
+      createdAt: new Date()
+    };
+    setUser(newUser);
+    localStorage.setItem('estateflow_user', JSON.stringify(newUser));
+  };
+
   const logout = () => {
     setUser(null);
     localStorage.removeItem('estateflow_user');
   };
 
-  return { user, loading, login, logout };
+  return { user, loading, login, logout, register };
 }
 
 export function useClients(user: UserProfile | null, selectedMonth: string) {

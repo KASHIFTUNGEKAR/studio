@@ -9,7 +9,7 @@ import { EmployeeView } from '@/components/crm/EmployeeView';
 import { Loader2 } from 'lucide-react';
 
 export default function Home() {
-  const { user, loading, login, logout } = useAuth();
+  const { user, loading, login, logout, register } = useAuth();
   const [selectedMonth, setSelectedMonth] = useState(getMonthYearString());
 
   if (loading) {
@@ -21,7 +21,7 @@ export default function Home() {
   }
 
   if (!user) {
-    return <AuthPage onLogin={login} />;
+    return <AuthPage onLogin={login} onRegister={register} />;
   }
 
   if (user.role === 'admin') {
