@@ -13,16 +13,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { Plus } from "lucide-react";
-import { mockProjects, mockRequirements, mockBudgets, mockSources, mockEmployees } from '@/lib/firebase-client';
-import { Badge } from '@/components/ui/badge';
 import { UserProfile } from '@/lib/types';
 
 interface AddClientModalProps {
@@ -32,19 +23,15 @@ interface AddClientModalProps {
 
 export function AddClientModal({ user, onAdd }: AddClientModalProps) {
   const [open, setOpen] = useState(false);
-  const [attendedBy, setAttendedBy] = useState<string[]>(['Self']);
-
-  const toggleAttended = (emp: string) => {
-    setAttendedBy(prev => 
-      prev.includes(emp) 
-        ? prev.filter(e => e !== emp) 
-        : [...prev, emp]
-    );
-  };
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const formData = new FormData(e.currentTarget);
+    
+    // Process attendedBy as an array from the comma-separated input
+    const attendedByRaw = formData.get('attendedBy') as string;
+    const attendedBy = attendedByRaw ? attendedByRaw.split(',').map(s => s.trim()).filter(Boolean) : ['Self'];
+
     const data = {
       clientName: formData.get('name') as string,
       phone: formData.get('phone') as string,
@@ -59,6 +46,7 @@ export function AddClientModal({ user, onAdd }: AddClientModalProps) {
       createdBy: user.uid,
       createdByName: user.name,
     };
+    
     onAdd(data);
     setOpen(false);
   };
@@ -93,66 +81,29 @@ export function AddClientModal({ user, onAdd }: AddClientModalProps) {
             </div>
             <div className="space-y-2">
               <Label htmlFor="requirement">Requirement</Label>
-              <Select name="requirement" required>
-                <SelectTrigger><SelectValue placeholder="Select Type" /></SelectTrigger>
-                <SelectContent>
-                  {mockRequirements.map(r => <SelectItem key={r} value={r}>{r}</SelectItem>)}
-                </SelectContent>
-              </Select>
+              <Input id="requirement" name="requirement" required placeholder="e.g. 2BHK, Plot" />
             </div>
           </div>
 
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
               <Label htmlFor="budget">Budget</Label>
-              <Select name="budget" required>
-                <SelectTrigger><SelectValue placeholder="Select Budget" /></SelectTrigger>
-                <SelectContent>
-                  {mockBudgets.map(b => <SelectItem key={b} value={b}>{b}</SelectItem>)}
-                </SelectContent>
-              </Select>
+              <Input id="budget" name="budget" required placeholder="e.g. 45 Lac, 1 Cr" />
             </div>
             <div className="space-y-2">
               <Label htmlFor="source">Source</Label>
-              <Select name="source" required>
-                <SelectTrigger><SelectValue placeholder="Select Source" /></SelectTrigger>
-                <SelectContent>
-                  {mockSources.map(s => <SelectItem key={s} value={s}>{s}</SelectItem>)}
-                </SelectContent>
-              </Select>
+              <Input id="source" name="source" required placeholder="e.g. Instagram, Facebook" />
             </div>
           </div>
 
-          <div className="space-y-2">
-            <Label htmlFor="project">Project Name</Label>
-            <Select name="project" required>
-              <SelectTrigger><SelectValue placeholder="Select Project" /></SelectTrigger>
-              <SelectContent>
-                {mockProjects.map(p => <SelectItem key={p} value={p}>{p}</SelectItem>)}
-              </SelectContent>
-            </Select>
-          </div>
-
-          <div className="space-y-2">
-            <Label>Attended By</Label>
-            <div className="flex flex-wrap gap-2 p-2 border rounded-md">
-              <Badge 
-                variant={attendedBy.includes('Self') ? 'default' : 'outline'}
-                className="cursor-pointer"
-                onClick={() => toggleAttended('Self')}
-              >
-                Self
-              </Badge>
-              {mockEmployees.map(emp => (
-                <Badge 
-                  key={emp.id} 
-                  variant={attendedBy.includes(emp.name) ? 'default' : 'outline'}
-                  className="cursor-pointer"
-                  onClick={() => toggleAttended(emp.name)}
-                >
-                  {emp.name}
-                </Badge>
-              ))}
+          <div className="grid grid-cols-2 gap-4">
+            <div className="space-y-2">
+              <Label htmlFor="project">Project Name</Label>
+              <Input id="project" name="project" required placeholder="Enter project name" />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="attendedBy">Attended By</Label>
+              <Input id="attendedBy" name="attendedBy" required placeholder="Self, or names separated by comma" defaultValue="Self" />
             </div>
           </div>
 
